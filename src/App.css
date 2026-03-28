@@ -1,0 +1,41 @@
+.app {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+}
+
+main {
+  min-height: 100vh;
+}
+
+/* Not Found Page */
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.not-found h1 {
+  font-size: 120px;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.not-found p {
+  font-size: 24px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .not-found h1 {
+    font-size: 80px;
+  }
+  
+  .not-found p {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,14 @@
+.home-page {
+  min-height: 100vh;
+}
+
+.content-sections {
+  margin-top: -50px;
+  position: relative;
+  z-index: 2;
+}
+
+.content-sections > section:first-child {
+  padding-top: 50px;
+  background: linear-gradient(to bottom, transparent 0%, var(--bg-dark) 50px);
+}
