@@ -42,17 +42,23 @@ const Home = () => {
         
         // Set featured movie (use multiple recent movies for rotation)
         if (foreign.length > 0) {
-          // خذ أول 5 أفلام حديثة للعرض الدوري
-          const recentMovies = foreign.slice(0, Math.min(5, foreign.length));
+          // 🎯 خذ أول 10 أفلام حديثة للعرض الدوري
+          const recentMovies = foreign.slice(0, Math.min(10, foreign.length));
           setFeaturedMovie(recentMovies[0]);
           
-          // 🎯 تغيير الفيلم كل 5 ثواني
+          console.log('=== FEATURED MOVIES ROTATION ===');
+          console.log('Total movies for rotation:', recentMovies.length);
+          recentMovies.forEach((m, i) => {
+            console.log(`${i + 1}. ${m.title}`);
+          });
+          
+          // 🎯 تغيير الفيلم كل 10 ثواني
           let index = 0;
           const rotateInterval = setInterval(() => {
             index = (index + 1) % recentMovies.length;
             setFeaturedMovie(recentMovies[index]);
-            console.log('Rotating to movie:', recentMovies[index].title);
-          }, 5000); // 5 seconds
+            console.log(`[${new Date().toLocaleTimeString()}] Rotating to: ${recentMovies[index].title}`);
+          }, 10000); // 10 seconds
           
           // Cleanup interval on unmount
           return () => clearInterval(rotateInterval);

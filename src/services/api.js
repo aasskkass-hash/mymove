@@ -104,12 +104,27 @@ const fetchMoviesFromAPI = async (url, type) => {
 
     // 🎯 ترتيب حسب السنة (الأحدث أولاً)
     const sorted = filtered.sort((a, b) => {
-      const yearA = parseInt(a.title?.match(/\b(20\d{2}|19\d{2})\b/)?.[0] || '0');
-      const yearB = parseInt(b.title?.match(/\b(20\d{2}|19\d{2})\b/)?.[0] || '0');
+      // استخراج السنة من العنوان أو الرابط
+      const yearMatchA = a.title?.match(/\b(20\d{2}|19\d{2})\b/);
+      const yearMatchB = b.title?.match(/\b(20\d{2}|19\d{2})\b/);
+      
+      const yearA = yearMatchA ? parseInt(yearMatchA[0]) : 0;
+      const yearB = yearMatchB ? parseInt(yearMatchB[0]) : 0;
+      
+      // إذا كانت السنوات متساوية، استخدم الترتيب الأصلي
+      if (yearA === yearB) return 0;
+      
       return yearB - yearA; // الأحدث أولاً
     });
 
-    console.log(`${type} movies: ${sorted.length} items, First: ${sorted[0]?.title}, Last: ${sorted[sorted.length-1]?.title}`);
+    console.log(`${type} movies: ${sorted.length} items`);
+    if (sorted.length > 0) {
+      console.log(`Top 5 movies:`);
+      sorted.slice(0, 5).forEach((m, i) => {
+        const year = m.title?.match(/\b(20\d{2}|19\d{2})\b/)?.[0] || 'N/A';
+        console.log(`  ${i + 1}. [${year}] ${m.title}`);
+      });
+    }
 
     // ✅ إزالة التكرار
     return removeDuplicates(sorted);
